@@ -1,0 +1,79 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ai-agent-service"
+version = "0.1.0"
+description = "轻量级 AI Agent 服务 - CrewAI + FastAPI"
+requires-python = ">=3.10,<3.12"
+authors = [
+    { name = "Your Name", email = "your@email.com" },
+]
+keywords = ["ai", "agent", "crewai", "fastapi"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+]
+dependencies = [
+    # Web 框架
+    "fastapi",
+    "uvicorn[standard]",
+
+    # Agent 框架 (轻量，不依赖 LangChain)
+    "crewai",
+
+    # 数据库
+    "sqlalchemy[asyncio]",
+    "asyncpg",
+    "alembic",
+
+    # 日志
+    "loguru",
+
+    # 配置与数据校验
+    "pydantic",
+    "pydantic-settings",
+
+    # 链路追踪 (可选，注释掉可移除)
+    "opentelemetry-api",
+    "opentelemetry-sdk",
+    "opentelemetry-instrumentation-fastapi",
+    "opentelemetry-exporter-otlp",
+
+    # 工具
+    "python-dotenv",
+    "httpx",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=24.0.0",
+    "ruff>=0.6.0",
+    "mypy>=1.10.0",
+]
+
+[project.scripts]
+ai-agent = "main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true

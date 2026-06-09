@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+loguru
+pydantic
+pydantic-settings
+python-dotenv
+httpx
+sqlalchemy[asyncio]
+asyncpg
+agno
